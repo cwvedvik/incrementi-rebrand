@@ -1,23 +1,26 @@
 /**
- * Gjør de sju kundelogoene om til hvite monokrome merker på gjennomsiktig
- * bunn, klare til å legges på det dypgrønne båndet.
+ * Gjør kundelogoene om til hvite monokrome merker på gjennomsiktig bunn,
+ * klare til å legges på det dypgrønne båndet.
  *
- * Logoene kommer i fire formater og tre helt ulike konstruksjoner, så de kan
- * ikke behandles likt:
+ * Logoene kommer i ulike formater og konstruksjoner, så de kan ikke
+ * behandles likt:
  *
  *   silhouette  Fargekunst på gjennomsiktig bunn. Alfakanalen er merket, så
- *               den brukes rett som maske. Optimar, Seagems.
+ *               den brukes rett som maske. Optimar, Seagems, CAI Maritech.
  *   svg-fills   Rene fyll uten bakgrunn. Alle fyll settes til hvitt.
  *               accru, Europris.
- *   svg-keep    Hvit tekst stanset ut av en farget flate. Silhuett ville gitt
- *               en solid klump, så bakgrunnsklassene fjernes og bare de hvite
- *               bokstavformene beholdes. HRP, Takringen.
- *   knockout    Samme konstruksjon, men bare som raster. Masken bygges fra de
- *               lyse pikslene i stedet. Thon Hotels.
+ *   svg-keep    Hvit tekst stanset ut av en farget flate, merket med klasse.
+ *               Silhuett ville gitt en solid klump, så bakgrunnsklassene
+ *               fjernes og bare de hvite bokstavformene beholdes.
+ *               HRP, Takringen.
+ *   svg-white   Samme konstruksjon, men uten klasser: bare elementer med
+ *               fill="white" beholdes. Thon Gruppen.
+ *   knockout    Samme konstruksjon som raster. Masken bygges fra de lyse
+ *               pikslene.
  *
  * Til slutt trimmes hvert merke til sin egen ramme og skaleres optisk, siden
- * sideforholdene spenner fra 1,0 til 5,1 og uniform høyde ville gjort
- * Seagems fem ganger bredere enn Thon.
+ * sideforholdene spenner fra nesten kvadratisk til svært brede ordmerker, og
+ * uniform høyde ville latt de brede dominere raden.
  */
 import sharp from "sharp";
 import fs from "node:fs";
@@ -31,9 +34,9 @@ const OUT = "public/media/clients";
 const BOX = { w: 640, h: 160 };
 /**
  * Taket merket ikke får bryte, uansett hva arealregnestykket sier. Høyden er
- * satt høyere enn arealmålet krever for de brede ordmerkene, fordi de to
- * stablede merkene, Takringen og Thon, ellers blir klemt: de er nesten
- * kvadratiske og kommer aldri opp i målarealet innenfor en lav ramme.
+ * satt høyere enn arealmålet krever for de brede ordmerkene, fordi det
+ * stablede merket, Takringen, ellers blir klemt: det er nesten kvadratisk
+ * og kommer aldri opp i målarealet innenfor en lav ramme.
  */
 const FIT = { w: 600, h: 130 };
 /**
@@ -88,10 +91,16 @@ const LOGOS = [
     dropTags: ["rect"],
   },
   {
-    slug: "thon-hotels",
-    name: "Thon Hotels",
-    file: "thonhotels-logo.png",
-    mode: "knockout",
+    slug: "thon-gruppen",
+    name: "Thon Gruppen",
+    file: "thon-gruppen-logo.svg",
+    mode: "svg-white",
+  },
+  {
+    slug: "cai-maritech",
+    name: "CAI Maritech",
+    file: "CAI-Maritech-1.webp",
+    mode: "silhouette",
   },
 ];
 
@@ -112,6 +121,20 @@ function svgKeepClasses(svgText, keep, dropTags = []) {
       // Kildefilene skriver <path ...></path>, og siden bare åpningstaggen
       // plukkes ut må den lukkes selv, ellers blir SVG-en ugyldig.
       .replace(/\/?>$/, "/>")
+  );
+  return `${open}<g fill="#ffffff">${clean.join("")}</g></svg>`;
+}
+
+/** Beholder bare elementer med hvitt fyll og maler dem hvite.
+ *  <defs> tas vekk først: clipPath-rektangelet i Thon-fila er fill="white"
+ *  og ville ellers blitt en heldekkende firkant over bokstavene. */
+function svgKeepWhite(svgText) {
+  const visible = svgText.replace(/<defs\b[\s\S]*?<\/defs>/g, "");
+  const elements = visible.match(/<(path|polygon|rect|circle|polyline)\b[^>]*\/?>/g) || [];
+  const kept = elements.filter((el) => /fill="(?:#fff(?:fff)?|white)"/i.test(el));
+  const open = svgText.match(/<svg\b[^>]*>/)[0];
+  const clean = kept.map((el) =>
+    el.replace(/\s*fill="[^"]*"/, "").replace(/\/?>$/, "/>")
   );
   return `${open}<g fill="#ffffff">${clean.join("")}</g></svg>`;
 }
@@ -181,7 +204,9 @@ async function build(logo) {
     const edited =
       logo.mode === "svg-keep"
         ? svgKeepClasses(raw, logo.keep, logo.dropTags)
-        : svgWhitenFills(raw);
+        : logo.mode === "svg-white"
+          ? svgKeepWhite(raw)
+          : svgWhitenFills(raw);
     // Rasteriseres stort, så trimming og nedskalering blir skarpt
     flat = await sharp(Buffer.from(edited), { density: 900 }).png().toBuffer();
   }

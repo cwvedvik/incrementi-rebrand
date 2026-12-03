@@ -15,9 +15,10 @@ export interface Client {
 export const CLIENTS: Client[] = [
   { name: "Optimar", logoSrc: "/media/clients/optimar.png" },
   { name: "Europris", logoSrc: "/media/clients/europris.png" },
-  { name: "Thon Hotels", logoSrc: "/media/clients/thon-hotels.png" },
+  { name: "Thon Gruppen", logoSrc: "/media/clients/thon-gruppen.png" },
   { name: "HRP", logoSrc: "/media/clients/hrp.png" },
   { name: "Accru Partners", logoSrc: "/media/clients/accru-partners.png" },
   { name: "Seagems", logoSrc: "/media/clients/seagems.png" },
   { name: "Takringen", logoSrc: "/media/clients/takringen.png" },
+  { name: "CAI Maritech", logoSrc: "/media/clients/cai-maritech.png" },
 ];

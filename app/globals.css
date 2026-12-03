@@ -3298,11 +3298,10 @@ body[data-mode="marketing"] {
   padding: 48px 0 54px;
 }
 
-/* Stripen får en bredere ramme enn resten av siden. Sju merker på én rad
-   inne i 1280 px gir 172 px per logo, og da blir merkene stående som
-   fotnoter. Med 1440 puster raden. */
+/* Fire merker i bredden, to rader. Rammen følger sidens kolonne, så
+   merkene holder vekten uten å bli strukket ut over en ekstra bred stripe. */
 .mkt-logos .mkt-wrap {
-  width: min(1440px, calc(100% - 40px));
+  width: min(1120px, calc(100% - 40px));
 }
 
 .mkt-logos-eyebrow {
@@ -3311,8 +3310,8 @@ body[data-mode="marketing"] {
 
 .mkt-logo-row {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 20px 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px 24px;
   align-items: center;
   justify-items: center;
 }
@@ -3341,20 +3340,13 @@ body[data-mode="marketing"] {
   opacity: 1;
 }
 
-@media (max-width: 980px) {
-  .mkt-logo-row {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-  }
-}
-
 @media (max-width: 560px) {
   .mkt-logo-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Sju merker i to kolonner gir en foreldreløs på siste rad. Den legges
-     over hele bredden og sentreres, ellers henger den skjevt til venstre. */
+  /* Et oddetall merker i to kolonner gir en foreldreløs på siste rad. Den
+     legges over hele bredden og sentreres, ellers henger den skjevt til venstre. */
   .mkt-logo-row > :last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
