@@ -3329,7 +3329,7 @@ body[data-mode="marketing"] {
 .mkt-logo-mark img {
   display: block;
   width: 100%;
-  max-width: 184px;
+  max-width: 221px;
   height: auto;
   object-fit: contain;
   opacity: 0.88;
@@ -5372,7 +5372,7 @@ body[data-mode="marketing"] {
 }
 
 .lp-logo-row img {
-  height: 44px;
+  height: 53px;
   width: auto;
   filter: brightness(0);
   opacity: 0.4;
@@ -5517,7 +5517,7 @@ body[data-mode="marketing"] {
   }
 
   .lp-logo-row img {
-    height: 28px;
+    height: 34px;
   }
 
   .lp-letter {
