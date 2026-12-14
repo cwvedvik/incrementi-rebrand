@@ -43,8 +43,9 @@ export function LocaleProvider({
     // Full navigation. Middleware rewrites /en onto /, so a client
     // router.push stays on the current render and the language never changes.
     const { path } = parsePathname(window.location.pathname);
-    const target = localePath(path, next);
-    if (target === window.location.pathname) return;
+    const target = `${localePath(path, next)}${window.location.search}${window.location.hash}`;
+    const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (target === current) return;
     window.location.assign(target);
   }, []);
 

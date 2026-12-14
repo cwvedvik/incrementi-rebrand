@@ -24,14 +24,26 @@ declare global {
  * remounts this component without a page load, so the marker is cleared and
  * the script re-added on every mount, or the form would stay empty.
  */
-export default function HubSpotForm({ className }: { className?: string }) {
+export default function HubSpotForm({
+  className,
+  formLocation = "page",
+}: {
+  className?: string;
+  /** Distinguishes a successful lead from a click, and one page from another. */
+  formLocation?: string;
+}) {
   const frameRef = useRef<HTMLDivElement>(null);
   const { locale, href } = useLocale();
   const localeRef = useRef(locale);
+  const locationRef = useRef(formLocation);
 
   useEffect(() => {
     localeRef.current = locale;
   }, [locale]);
+
+  useEffect(() => {
+    locationRef.current = formLocation;
+  }, [formLocation]);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -43,7 +55,7 @@ export default function HubSpotForm({ className }: { className?: string }) {
         ?.formId;
       if (formId && formId !== FORM_ID) return;
       pushEvent("generate_lead", {
-        form_location: "page",
+        form_location: locationRef.current,
         locale: localeRef.current,
       });
     };

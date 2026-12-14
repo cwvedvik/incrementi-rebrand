@@ -1,11 +1,17 @@
 import type { MetadataRoute } from "next";
+import { casePath, publishedCases } from "@/lib/content/caseStudies";
 import { PEOPLE, personPath } from "@/lib/people";
 import { PRIVACY_PATHS, privacy } from "@/lib/content/privacy";
 
 const BASE = "https://incrementi.no";
 
 /** Only public routes while /platform and /results are soft-hidden. */
-const ROUTES = ["", ...PEOPLE.map((p) => personPath(p.slug))];
+const ROUTES = [
+  "",
+  "/cases",
+  ...publishedCases.map((item) => casePath(item.slug)),
+  ...PEOPLE.map((p) => personPath(p.slug)),
+];
 
 /** Campaign pages that exist in Norwegian only. */
 const NO_ONLY_ROUTES = ["/ai-kontroll", "/radgivning"];

@@ -14,8 +14,10 @@ type PageNavItem = {
   key: keyof typeof homeNav;
 };
 
-/** Secondary page links (platform + results temporarily hidden). */
-export const PAGE_NAV: readonly PageNavItem[] = [];
+/** Secondary page links. Platform and the old results pages stay hidden. */
+export const PAGE_NAV: readonly PageNavItem[] = [
+  { href: "/cases", key: "cases" },
+];
 
 /** Undermenyen under hvert ankerpunkt i hovedmenyen. */
 export const ANCHOR_SUBMENUS: Partial<
