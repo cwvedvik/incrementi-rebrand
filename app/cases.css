@@ -383,20 +383,19 @@ body:has(.case) {
 }
 
 @media (max-width: 720px) and (min-height: 480px) {
+  .case-chapter { scroll-margin-top: 120px; }
   .case-record[data-reading="true"] .case-talk {
     position: fixed;
     display: flex;
-    bottom: max(env(safe-area-inset-bottom), 14px);
-    left: 50%;
-    transform: translateX(-50%);
+    inset: 60px 0 auto;
+    min-height: 44px;
+    justify-content: center;
+    flex-wrap: nowrap;
     white-space: nowrap;
     z-index: 30;
     color: #fff;
     background: var(--near-black);
-    border-radius: var(--r-pill);
-    padding: 14px 22px;
     margin: 0;
-    box-shadow: var(--shadow-soft);
   }
 }
 
