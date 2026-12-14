@@ -16,6 +16,8 @@ export default function SiteNav({
   experienceMode = false,
   marketing = false,
   subpage = false,
+  contactHref,
+  onContactClick,
 }: {
   /** Homepage: reset experience instead of navigating */
   onLogoClick?: () => void;
@@ -24,6 +26,9 @@ export default function SiteNav({
   marketing?: boolean;
   /** Marketing nav on a subpage: home anchors point to /#… */
   subpage?: boolean;
+  /** Overrides the talk link. A hash stays on the current page. */
+  contactHref?: string;
+  onContactClick?: () => void;
 }) {
   const { locale, setLocale, href } = useLocale();
   const pathname = usePathname() || "/";
@@ -88,6 +93,40 @@ export default function SiteNav({
     </div>
   );
 
+  function startLink(className: string) {
+    const label = t(homeNav.talk, locale);
+    const close = () => {
+      setOpen(false);
+      onContactClick?.();
+    };
+    if (contactHref?.startsWith("#")) {
+      return (
+        <a className={className} href={contactHref} onClick={close}>
+          {label}
+        </a>
+      );
+    }
+    if (contactHref) {
+      return (
+        <Link className={className} href={href(contactHref)} onClick={close}>
+          {label}
+        </Link>
+      );
+    }
+    if (onHome && !subpage) {
+      return (
+        <a className={className} href="#kontakt" onClick={close}>
+          {label}
+        </a>
+      );
+    }
+    return (
+      <Link className={className} href={href("/#kontakt")} onClick={close}>
+        {label}
+      </Link>
+    );
+  }
+
   const marketingLinks = (
     <>
       {HOME_ANCHORS.map((item) => {
@@ -145,23 +184,7 @@ export default function SiteNav({
           </Link>
         );
       })}
-      {onHome && !subpage ? (
-        <a
-          className="start"
-          href="#kontakt"
-          onClick={() => setOpen(false)}
-        >
-          {t(homeNav.talk, locale)}
-        </a>
-      ) : (
-        <Link
-          className="start"
-          href={href("/#kontakt")}
-          onClick={() => setOpen(false)}
-        >
-          {t(homeNav.talk, locale)}
-        </Link>
-      )}
+      {startLink("start")}
     </>
   );
 
@@ -184,13 +207,7 @@ export default function SiteNav({
           </Link>
         );
       })}
-      <Link
-        className="start"
-        href={href("/#kontakt")}
-        onClick={() => setOpen(false)}
-      >
-        {t(homeNav.talk, locale)}
-      </Link>
+      {startLink("start")}
     </>
   );
 
@@ -226,15 +243,7 @@ export default function SiteNav({
 
       <div className="mobile-nav-controls">
         {langToggle}
-        {onHome && !subpage ? (
-          <a className="start mobile-start" href="#kontakt">
-            {t(homeNav.talk, locale)}
-          </a>
-        ) : (
-          <Link className="start mobile-start" href={href("/#kontakt")}>
-            {t(homeNav.talk, locale)}
-          </Link>
-        )}
+        {startLink("start mobile-start")}
         <button
           type="button"
           className="menu-toggle"

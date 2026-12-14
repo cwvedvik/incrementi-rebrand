@@ -11,7 +11,9 @@ import SiteNav from "@/components/sections/SiteNav";
 import ValueGlyph from "@/components/home/ValueGlyph";
 import { IconArrowUpRight } from "@/components/icons";
 import { CLIENTS } from "@/lib/clients";
-import { home, servicePages } from "@/lib/content/home";
+import { caseLibrary, casePath, publishedCases } from "@/lib/content/caseStudies";
+import { home, homeNav, servicePages } from "@/lib/content/home";
+import "@/app/cases.css";
 import { PEOPLE, personPath } from "@/lib/people";
 import PersonLinkedIn from "@/components/sections/PersonLinkedIn";
 import { CertSeals, NinetyNineXBadge } from "@/components/trust/TrustBadges";
@@ -335,6 +337,43 @@ export default function MarketingHome() {
         </div>
       </section>
 
+      {publishedCases[0] ? (
+        <section className="mkt-section" id="referanser">
+          <div className="mkt-wrap case-feature">
+            <div>
+              <p className="mkt-eyebrow">{t(caseLibrary.eyebrow, locale)}</p>
+              <h2 className="display">{t(publishedCases[0].title, locale)}</h2>
+              <p className="mkt-lead">{t(publishedCases[0].summary, locale)}</p>
+              <dl className="case-kpis">
+                {publishedCases[0].kpis.map((kpi) => (
+                  <div key={kpi.label.no}>
+                    <dt>{t(kpi.value, locale)}</dt>
+                    <dd>{t(kpi.label, locale)}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="case-asof">{t(publishedCases[0].asOf, locale)}</p>
+              <Link className="mkt-btn mkt-btn-primary" href={href(casePath(publishedCases[0].slug))}>
+                {t(caseLibrary.read, locale)}
+                <span className="mkt-btn-icon" aria-hidden="true">
+                  <IconArrowUpRight width={14} height={14} />
+                </span>
+              </Link>
+            </div>
+            <figure className="case-photo">
+              <Image
+                src={publishedCases[0].hero.src}
+                alt={t(publishedCases[0].hero.alt, locale)}
+                width={publishedCases[0].hero.width}
+                height={publishedCases[0].hero.height}
+                sizes="(min-width: 800px) 520px, 100vw"
+              />
+              <figcaption>{t(publishedCases[0].hero.credit, locale)}</figcaption>
+            </figure>
+          </div>
+        </section>
+      ) : null}
+
       {/* ——— ABOUT ——— */}
       <section className="mkt-section mkt-section-steel" id="om-oss">
         <div className="mkt-wrap">
@@ -483,6 +522,7 @@ export default function MarketingHome() {
                   {t(page.label, locale)}
                 </Link>
               ))}
+              <Link href={href("/cases")}>{t(homeNav.cases, locale)}</Link>
               <Link href={href("/personvern")}>{t(ui.privacy, locale)}</Link>
               <CookieSettingsButton />
             </nav>

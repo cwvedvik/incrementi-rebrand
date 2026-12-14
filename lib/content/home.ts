@@ -12,6 +12,7 @@ export const homeNav = {
   talk: {"no":"Snakk med oss","en":"Talk to us"},
   platform: { no: "Plattformen", en: "The Platform" },
   results: { no: "Resultater", en: "Results" },
+  cases: { no: "Kundehistorier", en: "Case studies" },
 } as const;
 
 /**

@@ -2804,11 +2804,10 @@ body[data-mode="marketing"] {
    ordmerket. Marketing-menyen bytter derfor på ett punkt, og punktet er
    satt der lenkene faktisk slutter å få plass.
 
-   Punktet flyttet fra 1000 til 1080 px da logoen ble byttet: den nye fila har
-   forholdet 7,01 mot 6,30, altså 238 px bred mot 214 px ved samme høyde. Målt
-   luft mellom ordmerket og første lenke var 0 px på 1020 og 5 px på 1040, og
-   vokser 1:1 med bredden. 1080 px gir 45 px klaring i det menyen dukker opp. */
-@media (max-width: 1080px) {
+   Punktet flyttet fra 1080 til 1280 px da «Kundehistorier» kom inn i
+   menyen. Den ekstra lenken trenger om lag 150 px, og 1280 px gir luft
+   mellom ordmerket og første lenke når hele raden er synlig. */
+@media (max-width: 1280px) {
   .mkt-topbar .desktop-nav {
     display: none;
   }
