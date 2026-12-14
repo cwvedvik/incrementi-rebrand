@@ -27,13 +27,8 @@ export default async function CaseOpengraphImage({
   const photoUri = photo
     ? `data:image/jpeg;base64,${photo.toString("base64")}`
     : "";
-  const eyebrow = locale === "no" ? "Kundehistorie" : "Case study";
-  const title = study
-    ? t(study.title, locale)
-    : "Incrementi";
-  const figures = study
-    ? study.kpis.map((kpi) => t(kpi.value, locale)).join("  ·  ")
-    : "";
+  const eyebrow = locale === "no" ? "Incrementi / Kundehistorie" : "Incrementi / Case study";
+  const title = study ? t(study.title, locale) : "Incrementi";
 
   return new ImageResponse(
     (
@@ -42,7 +37,7 @@ export default async function CaseOpengraphImage({
           width: "100%",
           height: "100%",
           display: "flex",
-          background: "#E8E3DE",
+          background: "#F5F2EF",
           color: "#1E1B1C",
           fontFamily: "DM Sans",
         }}
@@ -58,7 +53,7 @@ export default async function CaseOpengraphImage({
         >
           {photoUri ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={photoUri} alt="" width={640} height={364} />
+            <img src={photoUri} alt="" width={640} height={364} style={{ borderRadius: 16 }} />
           ) : null}
         </div>
         <div
@@ -75,7 +70,7 @@ export default async function CaseOpengraphImage({
             style={{
               fontSize: 16,
               fontWeight: 700,
-              letterSpacing: 3,
+              letterSpacing: 2,
               textTransform: "uppercase",
               color: "#446449",
             }}
@@ -96,12 +91,12 @@ export default async function CaseOpengraphImage({
           <div
             style={{
               marginTop: 16,
-              fontSize: 22,
+              fontSize: 19,
               fontWeight: 500,
               color: "#5E5759",
             }}
           >
-            {figures}
+            {study?.asOf[locale]}
           </div>
         </div>
       </div>

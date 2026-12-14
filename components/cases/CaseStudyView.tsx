@@ -2,438 +2,219 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
 import CaseChrome from "@/components/cases/CaseChrome";
-import CaseRecord, { type RecordSheet } from "@/components/cases/CaseRecord";
+import { CasePhoto } from "@/components/cases/CaseFeature";
+import CaseRecord, { ReportStack } from "@/components/cases/CaseRecord";
 import { IconArrowUpRight } from "@/components/icons";
 import HubSpotForm from "@/components/sections/HubSpotForm";
 import { pushEvent } from "@/lib/analytics";
-import {
-  caseLibrary,
-  getPublishedCase,
-  type CaseImage,
-  type CaseQuote,
-  type CaseSheet,
-  type CaseStudy,
-  type CaseTable,
-} from "@/lib/content/caseStudies";
+import { caseLibrary, getPublishedCase, type CaseStudy } from "@/lib/content/caseStudies";
+import { homeNav } from "@/lib/content/home";
 import { useLocale } from "@/lib/i18n/locale";
-import type { Locale } from "@/lib/i18n/config";
-import { t, tList } from "@/lib/i18n/types";
 import { getPerson, personPath } from "@/lib/people";
-import "@/app/cases.css";
 
-type Placement = "hero" | "sticky" | "close" | "nav";
+type Chapter = CaseStudy["chapters"][number];
 
-function localizeSheet(sheet: CaseSheet, locale: Locale): RecordSheet {
-  return {
-    id: sheet.id,
-    kicker: t(sheet.kicker, locale),
-    note: sheet.note ? t(sheet.note, locale) : undefined,
-    rows: sheet.rows.map((row) => ({
-      value: t(row.value, locale),
-      label: t(row.label, locale),
-      emphasis: row.emphasis,
-    })),
-  };
-}
-
-function CasePhoto({
-  image,
-  locale,
-  priority = false,
-}: {
-  image: CaseImage;
-  locale: Locale;
-  priority?: boolean;
-}) {
+function Savings({ items }: { items: NonNullable<Chapter["savings"]> }) {
+  const { locale } = useLocale();
+  const no = locale === "no";
+  const total = items.reduce((sum, item) => sum + item.amount, 0);
+  const currency = new Intl.NumberFormat(no ? "nb-NO" : "en-GB", {
+    style: "currency", currency: "NOK", maximumFractionDigits: 0,
+  });
   return (
-    <figure className="case-photo">
-      <Image
-        src={image.src}
-        alt={t(image.alt, locale)}
-        width={image.width}
-        height={image.height}
-        priority={priority}
-        sizes="(min-width: 980px) 640px, 100vw"
-      />
-      <figcaption>{t(image.credit, locale)}</figcaption>
+    <figure className="case-savings">
+      <figcaption>{no ? "Mulige besparelser per år" : "Potential annual savings"}</figcaption>
+      <div className="case-breakdown" aria-hidden="true">
+        {items.map((item) => (
+          <span key={item.label.no} style={{ width: `${item.amount / total * 100}%` }} />
+        ))}
+      </div>
+      <ul>
+        {items.map((item) => (
+          <li key={item.label.no}>
+            <div>{item.label[locale]}<small>{item.status[locale]}</small></div>
+            <strong>{item.pending && (no ? "ca. " : "≈ ")}{currency.format(item.amount)}</strong>
+          </li>
+        ))}
+      </ul>
     </figure>
   );
 }
 
-function Quote({ quote, locale }: { quote: CaseQuote; locale: Locale }) {
+function StoryChapter({ chapter, number }: { chapter: Chapter; number: number }) {
+  const { locale } = useLocale();
+  const { image, quote, report, steps, savings, takeaway } = chapter;
   return (
-    <blockquote className="case-quote">
-      <p>{t(quote.text, locale)}</p>
-      <footer>
-        <cite>{quote.name}</cite>
-        <span>{t(quote.role, locale)}</span>
-      </footer>
-    </blockquote>
+    <section id={chapter.id} className="case-chapter">
+      <div className="case-kicker">
+        <ReportStack active={number} />
+        0{number} &nbsp; / &nbsp; {chapter.nav[locale]}
+      </div>
+      <h2>{chapter.title[locale]}</h2>
+      {chapter.paragraphs.map((text) => <p key={text.no}>{text[locale]}</p>)}
+      {image && <CasePhoto image={image} />}
+      {quote && (
+        <blockquote className="case-quote">
+          {quote.text[locale]}
+          <footer><strong>{quote.name}</strong> · {quote.role[locale]}</footer>
+        </blockquote>
+      )}
+      {steps && (
+        <ol className="case-steps">
+          {steps.map((step) => (
+            <li key={step.title.no}>
+              <h3>{step.title[locale]}</h3>
+              <p>{step.text[locale]}</p>
+              <strong>{step.result[locale]}</strong>
+            </li>
+          ))}
+        </ol>
+      )}
+      {report && (
+        <table className="case-report">
+          <caption>{report.caption[locale]}</caption>
+          <thead>
+            <tr>{report.headers.map((header) => <th scope="col" key={header.no}>{header[locale]}</th>)}</tr>
+          </thead>
+          <tbody>
+            {report.rows.map(([label, ...cells]) => (
+              <tr key={label.no}>
+                <th scope="row">{label[locale]}</th>
+                {cells.map((cell, i) => <td key={report.headers[i + 1].no}>{cell[locale]}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {savings && <Savings items={savings} />}
+      {takeaway && <p>{takeaway[locale]}</p>}
+    </section>
   );
 }
 
-function DataTable({ table, locale }: { table: CaseTable; locale: Locale }) {
-  const headers = tList(table.headers, locale);
+function Results({ study }: { study: CaseStudy }) {
+  const { locale } = useLocale();
   return (
-    <div className="case-table-wrap">
-      <table className="case-table">
-        <caption>{t(table.caption, locale)}</caption>
-        <thead>
-          <tr>
-            {headers.map((header) => (
-              <th key={header || "corner"} scope="col">
-                {header}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {table.rows.map((row) => {
-            const cells = tList(row.cells, locale);
-            return (
-              <tr key={cells[0]} data-emphasis={row.emphasis ? "true" : "false"}>
-                {cells.map((cell, index) =>
-                  index === 0 ? (
-                    <th key={cell} scope="row">
-                      {cell}
-                    </th>
-                  ) : (
-                    <td key={`${cells[0]}-${index}`}>{cell}</td>
-                  ),
-                )}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+    <div className="case-results">
+      <div className="case-wrap">
+        <dl className="case-kpis">
+          {study.kpis.map((metric) => (
+            <div key={metric.label.no}>
+              <dt>{metric.label[locale]}</dt>
+              <dd>{metric.value[locale]}</dd>
+            </div>
+          ))}
+        </dl>
+        <time dateTime={study.publishedIso}>{study.asOf[locale]}</time>
+      </div>
     </div>
   );
 }
 
-function CtaLink({
-  href,
-  label,
-  onClick,
-  className = "mkt-btn mkt-btn-primary",
-}: {
-  href: string;
-  label: string;
-  onClick: () => void;
-  className?: string;
-}) {
-  return (
-    <a className={className} href={href} onClick={onClick}>
-      {label}
-      <span className="mkt-btn-icon" aria-hidden="true">
-        <IconArrowUpRight width={14} height={14} />
-      </span>
-    </a>
-  );
-}
-
 export default function CaseStudyView({ slug }: { slug: string }) {
+  const { locale, href } = useLocale();
   const study = getPublishedCase(slug);
   if (!study) return null;
-  return <CaseStudy study={study} />;
-}
-
-function CaseStudy({ study }: { study: CaseStudy }) {
-  const { locale, href } = useLocale();
-  const page = `cases/${study.slug}`;
-  const sectionIds = [study.problem.id, ...study.chapters.map((chapter) => chapter.id)];
-  const sheets = [
-    localizeSheet(study.problem.sheet, locale),
-    ...study.chapters.map((chapter) => localizeSheet(chapter.sheet, locale)),
-  ];
-  const sectionKey = sectionIds.join("|");
-  const [active, setActive] = useState(0);
-  const [showBar, setShowBar] = useState(false);
-  const [stepName, setStepName] = useState("");
-  const announced = useRef(false);
-  const lockUntil = useRef(0);
-  const heroRef = useRef<HTMLElement>(null);
-  const endRef = useRef<HTMLElement>(null);
-  const authors = study.authors.flatMap((author) => {
-    const person = getPerson(author.slug);
+  const page = `cases/${slug}`;
+  const no = locale === "no";
+  const [before, after] = study.title[locale].split(study.highlight[locale]);
+  const authors = study.authors.flatMap(({ slug, byline }) => {
+    const person = getPerson(slug);
     if (!person) return [];
-    return [
-      {
-        slug: author.slug,
-        name: author.byline ?? person.name,
-        photo: person.photo,
-        email: person.email,
-        role: t(person.role, locale),
-        href: href(personPath(author.slug)),
-      },
-    ];
+    return [{ ...person, name: byline ?? person.name, url: href(personPath(slug)) }];
   });
 
-  function track(placement: Placement) {
-    pushEvent("contact_click", { method: "cta", placement, page });
+  function track(placement: string, method = "cta") {
+    pushEvent("contact_click", { method, placement, page, locale });
   }
 
-  function trackEmail() {
-    pushEvent("contact_click", { method: "email", placement: "close", page });
-  }
-
-  function focusChapter(index: number) {
-    setActive(index);
-    lockUntil.current = performance.now() + 900;
-  }
-
-  useEffect(() => {
-    const ids = sectionKey.split("|");
-    const nodes = ids
-      .map((id) => document.getElementById(id))
-      .filter((node): node is HTMLElement => node !== null);
-    if (nodes.length === 0) return;
-    const visible = new Map<string, number>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (performance.now() < lockUntil.current) return;
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.set(entry.target.id, entry.intersectionRatio);
-          else visible.delete(entry.target.id);
-        }
-        const current = ids
-          .filter((id) => visible.has(id))
-          .sort((a, b) => (visible.get(b) ?? 0) - (visible.get(a) ?? 0))[0];
-        if (current) setActive(ids.indexOf(current));
-      },
-      { rootMargin: "-18% 0px -42% 0px", threshold: [0.2, 0.45, 0.7] },
-    );
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, [sectionKey]);
-
-  useEffect(() => {
-    const hero = heroRef.current;
-    const end = endRef.current;
-    if (!hero || !end) return;
-    let heroGone = false;
-    let endVisible = false;
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.target === hero) heroGone = !entry.isIntersecting;
-        if (entry.target === end) endVisible = entry.isIntersecting;
-      }
-      setShowBar(heroGone && !endVisible);
-    });
-    observer.observe(hero);
-    observer.observe(end);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const record = document.querySelector<HTMLElement>(".case-record-col .case-record");
-    if (!record) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    record.scrollTo({ top: record.scrollHeight, behavior: reduce ? "auto" : "smooth" });
-  }, [active]);
-
-  useEffect(() => {
-    if (!announced.current) {
-      announced.current = true;
-      return;
-    }
-    const name =
-      active === 0
-        ? t(study.problem.eyebrow, locale)
-        : t(study.chapters[active - 1]?.nav ?? study.problem.eyebrow, locale);
-    setStepName(name);
-  }, [active, locale, study]);
-
-  function renderRecord(step: number) {
-    return (
-      <CaseRecord
-        sheets={sheets}
-        active={step}
-        label={t(caseLibrary.recordLabel, locale)}
-        span={t(caseLibrary.recordSpan, locale)}
-      />
-    );
-  }
+  const sticky = (
+    <a className="case-talk" href="#kontakt" onClick={() => track("sticky")}>
+      {study.cta[locale]} <IconArrowUpRight width={18} height={18} />
+    </a>
+  );
 
   return (
     <CaseChrome contactHref="#kontakt" onContactClick={() => track("nav")}>
-      <p className="case-sr" aria-live="polite">
-        {stepName}
-      </p>
-      <header className="case-hero" ref={heroRef}>
-        <div className="case-wrap case-hero-grid">
-          <CasePhoto image={study.hero} locale={locale} priority />
+      <article>
+        <header className="case-hero case-wrap">
           <div className="case-hero-copy">
-            <p className="case-kicker">{study.client}</p>
-            <h1>{t(study.title, locale)}</h1>
-            <p className="case-dek">{t(study.dek, locale)}</p>
-            <div className="case-byline">
-              <div className="case-byline-photos">
-                {authors.map((author) =>
-                  author.photo ? (
-                    <Image
-                      key={author.slug}
-                      src={author.photo}
-                      alt=""
-                      width={44}
-                      height={44}
-                    />
-                  ) : null,
-                )}
-              </div>
-              <p>
-                {t(caseLibrary.byline, locale)}{" "}
-                {authors.map((author, index) => (
-                  <span key={author.slug}>
-                    {index > 0 ? (locale === "no" ? " og " : " and ") : null}
-                    <Link href={author.href}>{author.name}</Link>
-                  </span>
-                ))}
-                {t(caseLibrary.bylineAfter, locale)}
-              </p>
-            </div>
-            <div className="case-hero-actions">
-              <CtaLink
-                href="#kontakt"
-                label={t(study.cta, locale)}
-                onClick={() => track("hero")}
-              />
-              <p>{t(study.ctaNote, locale)}</p>
-            </div>
-            <dl className="case-kpis">
-              {study.kpis.map((kpi) => (
-                <div key={kpi.label.no}>
-                  <dt>{t(kpi.value, locale)}</dt>
-                  <dd>{t(kpi.label, locale)}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="case-asof">
-              {t(study.asOf, locale)}. {t(study.sourceNote, locale)}
+            <p className="case-kicker">
+              <Link href={href("/cases")}>{homeNav.cases[locale]}</Link>
+              <span aria-hidden="true"> / </span>{study.client}
             </p>
+            <h1>{before}<em>{study.highlight[locale]}</em>{after}</h1>
+            <p className="case-dek">{study.dek[locale]}</p>
+            <div className="case-actions">
+              <a className="mkt-btn mkt-btn-primary" href="#kontakt" onClick={() => track("hero")}>
+                {study.cta[locale]}
+                <span className="mkt-btn-icon"><IconArrowUpRight width={16} height={16} /></span>
+              </a>
+              <a href={`#${study.problem.id}`}>{no ? "Se hvordan" : "See how"} <span aria-hidden="true">↓</span></a>
+            </div>
           </div>
-        </div>
-      </header>
-
-      <div className="case-wrap">
-        <nav className="case-jumps" aria-label={t(caseLibrary.chapterNav, locale)}>
-          {study.chapters.map((chapter, index) => (
-            <a
-              key={chapter.id}
-              href={`#${chapter.id}`}
-              aria-current={active === index + 1 ? "true" : undefined}
-              onClick={() => focusChapter(index + 1)}
-            >
-              <span>{index + 1}</span>
-              {t(chapter.nav, locale)}
-            </a>
-          ))}
-        </nav>
-
-        <div className="case-story">
-          <aside className="case-record-col">
-            {renderRecord(active)}
-            <nav className="case-record-nav" aria-label={t(caseLibrary.chapterNav, locale)}>
-              {study.chapters.map((chapter, index) => (
-                <a
-                  key={chapter.id}
-                  href={`#${chapter.id}`}
-                  aria-current={active === index + 1 ? "true" : undefined}
-                  onClick={() => focusChapter(index + 1)}
-                >
-                  <span>{index + 1}</span>
-                  {t(chapter.nav, locale)}
-                </a>
-              ))}
-            </nav>
-          </aside>
-
+          <CasePhoto image={study.hero} priority />
+        </header>
+        <Results study={study} />
+        <div className="case-story case-wrap">
+          <CaseRecord study={study}>{sticky}</CaseRecord>
           <div className="case-column">
-            <section className="case-chapter" id={study.problem.id}>
-              <div className="case-record-inline">{renderRecord(active)}</div>
-              <p className="case-kicker">{t(study.problem.eyebrow, locale)}</p>
-              <h2>{t(study.problem.title, locale)}</h2>
-              {tList(study.problem.body, locale).map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </section>
-
-            <p className="case-bridge">{t(study.bridge, locale)}</p>
-
-            {study.chapters.map((chapter, index) => (
-              <section className="case-chapter" id={chapter.id} key={chapter.id}>
-                <p className="case-kicker">{t(chapter.eyebrow, locale)}</p>
-                <h2>{t(chapter.title, locale)}</h2>
-                <div className="case-record-inline">{renderRecord(index + 1)}</div>
-                {chapter.image ? <CasePhoto image={chapter.image} locale={locale} /> : null}
-                {tList(chapter.body, locale).map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+            <section id={study.problem.id} className="case-chapter">
+              <div className="case-byline">
+                {authors.map((author) => author.photo && (
+                  <Link key={author.slug} href={author.url}>
+                    <Image src={author.photo} alt={author.name} width={50} height={50} />
+                  </Link>
                 ))}
-                {chapter.quote ? <Quote quote={chapter.quote} locale={locale} /> : null}
-                {chapter.table ? <DataTable table={chapter.table} locale={locale} /> : null}
-              </section>
+                <div>
+                  <small>{caseLibrary.byline[locale]}</small>
+                  {authors.map((author, i) => (
+                    <span key={author.slug}>
+                      {i > 0 && (no ? " og " : " and ")}
+                      <Link href={author.url}>{author.name}</Link>
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <h2>{study.problem.title[locale]}</h2>
+              {study.problem.paragraphs.map((text) => <p key={text.no}>{text[locale]}</p>)}
+            </section>
+            {study.chapters.map((chapter, i) => (
+              <StoryChapter key={chapter.id} chapter={chapter} number={i + 1} />
             ))}
           </div>
         </div>
-      </div>
-
-      <section className="case-close" id="kontakt" ref={endRef}>
-        <div className="case-wrap case-close-grid">
+      </article>
+      <section className="case-close">
+        <div className="case-wrap">
           <div>
-            <p className="case-kicker">{t(study.close.eyebrow, locale)}</p>
-            <h2>{t(study.close.title, locale)}</h2>
-            <p className="case-dek">{t(study.close.lead, locale)}</p>
-            <CtaLink
-              href="#kontakt"
-              label={t(study.cta, locale)}
-              onClick={() => track("close")}
-            />
-            <p className="case-emails">
-              {t(study.close.emailIntro, locale)}{" "}
-              {authors.map((author, index) =>
-                author.email ? (
-                  <span key={author.slug}>
-                    {index > 0 ? (locale === "no" ? " eller " : " or ") : null}
-                    <a href={`mailto:${author.email}`} onClick={trackEmail}>
-                      {author.name}
-                    </a>
-                  </span>
-                ) : null,
-              )}
-              .
-            </p>
+            <p className="case-kicker">{no ? "En uforpliktende prat" : "A no-obligation call"}</p>
+            <h2>{study.close.title[locale]}</h2>
+            <p className="case-dek">{study.close.lead[locale]}</p>
             <ul className="case-people">
               {authors.map((author) => (
                 <li key={author.slug}>
-                  {author.photo ? (
-                    <Image src={author.photo} alt="" width={56} height={56} />
-                  ) : null}
-                  <p>
-                    <Link href={author.href}>{author.name}</Link>
-                    <span>{author.role}</span>
-                  </p>
+                  {author.photo && <Image src={author.photo} alt="" width={58} height={58} />}
+                  <div>
+                    <Link href={author.url}>{author.name}</Link>
+                    {author.email && (
+                      <a href={`mailto:${author.email}`} onClick={() => track("close", "email")}>
+                        {author.email}
+                      </a>
+                    )}
+                  </div>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="contact-card mkt-hubspot-card">
-            <h3>{t(study.close.formTitle, locale)}</h3>
+          <div id="kontakt" tabIndex={-1} className="contact-card mkt-hubspot-card">
+            <h3>{study.cta[locale]}</h3>
+            <p>{no ? "Vi tar kontakt for å finne et tidspunkt som passer." : "We’ll get in touch to arrange a time that works for you."}</p>
             <HubSpotForm formLocation={page} />
           </div>
         </div>
       </section>
-
-      {showBar ? (
-        <div className="case-bar">
-          <p>{t(caseLibrary.barNote, locale)}</p>
-          <CtaLink
-            href="#kontakt"
-            label={t(study.cta, locale)}
-            onClick={() => track("sticky")}
-          />
-        </div>
-      ) : null}
     </CaseChrome>
   );
 }
