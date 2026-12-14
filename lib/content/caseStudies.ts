@@ -34,7 +34,7 @@ export type CaseStudy = {
   kpis: { value: Copy; label: Copy }[];
   asOf: Copy;
   cta: Copy;
-  problem: { id: string; title: Copy; paragraphs: Copy[] };
+  problem: Pick<Chapter, "id" | "nav" | "title" | "paragraphs">;
   chapters: Chapter[];
   close: { title: Copy; lead: Copy };
   meta: { title: Copy; description: Copy };
@@ -88,6 +88,7 @@ const seagems: CaseStudy = {
   cta: copy("Be om en 30-minutters prat", "Request a 30-minute call"),
   problem: {
     id: "starting-point",
+    nav: copy("Utgangspunktet", "The challenge"),
     title: copy("Flere leveranser, mer papirarbeid", "More shipments meant more paperwork"),
     paragraphs: [
       copy(

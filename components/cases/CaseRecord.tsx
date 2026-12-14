@@ -67,7 +67,7 @@ export default function CaseRecord({ study, children }: { study: CaseStudy; chil
         {sections.map((section, i) => (
           <a key={section.id} href={`#${section.id}`} aria-current={active === i ? "location" : undefined}>
             <span aria-hidden="true">{i ? `0${i}` : "↓"}</span>
-            {"nav" in section ? section.nav[locale] : (locale === "no" ? "Utgangspunktet" : "The challenge")}
+            {section.nav[locale]}
           </a>
         ))}
       </nav>
