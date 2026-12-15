@@ -399,6 +399,10 @@ body:has(.case) {
   }
 }
 
+@media (min-width: 801px) and (max-height: 800px) {
+  .case-hero h1 { font-size: clamp(40px, 4vw, 57px); }
+}
+
 @media (min-width: 801px) and (max-width: 1040px) {
   .case-actions > a:last-child { display: none; }
 }
