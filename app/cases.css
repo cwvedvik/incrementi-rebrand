@@ -368,7 +368,7 @@ body:has(.case) {
   .case-report :is(td, th) { padding: 16px 10px; }
 }
 
-@media (max-width: 900px), (max-height: 410px) {
+@media (max-width: 900px), (max-height: 456px) {
   .case-story { display: block; max-width: 700px; }
   .case-stack, .case-record .case-talk { display: none; }
   .case-record { position: static; margin-bottom: 38px; }
@@ -397,6 +397,10 @@ body:has(.case) {
     background: var(--near-black);
     margin: 0;
   }
+}
+
+@media (min-width: 801px) and (max-height: 800px) {
+  .case-hero h1 { font-size: clamp(40px, 4vw, 57px); }
 }
 
 @media (min-width: 801px) and (max-width: 1040px) {

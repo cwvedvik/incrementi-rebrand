@@ -13,12 +13,13 @@ export function ReportStack({ active }: { active: number }) {
       <path d="M38 25h36v9M62 47H26v-9" />
     </g>,
     <path key="reporting" d="M18 58V40h12v18zM44 58V27h12v31zM70 58V13h12v45z" />,
+    <path key="inventory" d="M38 9h24v16H38zM50 25v10M20 45V35h60v10M50 35v10M10 45h20v16H10zM40 45h20v16H40zM70 45h20v16H70z" />,
     <g key="control"><circle cx="50" cy="36" r="27" /><path d="m36 36 10 10 18-21" /></g>,
   ];
   return (
     <svg className="case-stack" viewBox="0 0 260 186" aria-hidden="true">
       {marks.map((mark, i) => (
-        <g key={mark.key} transform={`translate(0 ${68 - i * 16})`}>
+        <g key={mark.key} transform={`translate(0 ${68 - i * 13})`}>
           <g className="case-layer" data-visible={i <= active}>
             <path d="M24 53 130 6l106 47v7l-106 48L24 60Z" fill="#446449" />
             <path d="m24 53 106 48v7L24 60Z" fill="#85a289" />
