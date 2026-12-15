@@ -368,7 +368,7 @@ body:has(.case) {
   .case-report :is(td, th) { padding: 16px 10px; }
 }
 
-@media (max-width: 900px), (max-height: 410px) {
+@media (max-width: 900px), (max-height: 456px) {
   .case-story { display: block; max-width: 700px; }
   .case-stack, .case-record .case-talk { display: none; }
   .case-record { position: static; margin-bottom: 38px; }

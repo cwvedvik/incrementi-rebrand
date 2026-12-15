@@ -189,7 +189,7 @@ export default function CaseStudyView({ slug }: { slug: string }) {
       <section className="case-close">
         <div className="case-wrap">
           <div>
-            <p className="case-kicker">{no ? "En uforpliktende prat" : "A no-obligation call"}</p>
+            <p className="case-kicker">{no ? "Et uforpliktende intromøte" : "A no-obligation introduction"}</p>
             <h2>{study.close.title[locale]}</h2>
             <p className="case-dek">{study.close.lead[locale]}</p>
             <ul className="case-people">

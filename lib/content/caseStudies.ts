@@ -69,8 +69,8 @@ const seagems: CaseStudy = {
   title,
   highlight: copy("466,7 timer", "466.7 hours"),
   dek: copy(
-    "Før brukte teamet over to timer daglig på å føre inn prøvesvar. Nå gjør AI forarbeidet, og fagfolkene har siste ord.",
-    "Entering lab results took over two hours a day. Now AI prepares the paperwork and the quality team has the final say.",
+    "AI-agentene registrerer prøvesvar og fyller ut sertifikater. Neste steg for Seagems var å få oversikt over 46 IT-systemer.",
+    "AI agents now record lab results and fill out certificates. Next, Seagems took stock of all 46 IT systems.",
   ),
   summary: copy(
     "Det startet med 50 labrapporter i uken. Da ledelsen så hvor mye tid teamet fikk tilbake, ba de oss gå gjennom alle de 46 IT-systemene.",
@@ -85,19 +85,19 @@ const seagems: CaseStudy = {
     },
   ],
   asOf: copy("Resultater per 14. desember 2026", "Results as of 14 December 2026"),
-  cta: copy("Be om en 30-minutters prat", "Request a 30-minute call"),
+  cta: copy("Kontakt oss for et intromøte", "Request an introductory meeting"),
   problem: {
     id: "starting-point",
     nav: copy("Utgangspunktet", "The challenge"),
     title: copy("Flere leveranser, mer papirarbeid", "More shipments meant more paperwork"),
     paragraphs: [
       copy(
-        "På Ellingsøy ved Ålesund lager Seagems ingredienser av restråstoff fra sjømatnæringen. Rundt 40 ansatte leverer til kunder i omtrent 45 land. Hver leveranse må dokumenteres.",
+        "På Ellingsøy ved Ålesund lager Seagems ingredienser av biprodukter fra sjømatnæringen. Rundt 40 ansatte leverer til kunder i omtrent 45 land. Hver leveranse må dokumenteres.",
         "On the island of Ellingsøy, Norway, Seagems turns seafood by-products into food ingredients. A team of around 40 serves customers in some 45 countries. Every shipment needs documentation.",
       ),
       copy(
-        "Hver uke fikk kvalitetsteamet rundt 50 labrapporter på e-post. De åpnet hver PDF, skrev inn prøvesvarene i Excel og SAP og fant frem riktig sertifikatmal blant rundt 50 varianter.",
-        "Each week, the quality team received about 50 lab reports by email. They opened each PDF, typed the results into Excel and SAP, then picked the right certificate template from around 50 versions.",
+        "Hver uke fikk kvalitetsteamet rundt 50 labrapporter på e-post. Bare det å føre inn prøvesvarene fra PDF-ene i Excel og SAP tok over to timer om dagen. Deretter måtte teamet velge riktig sertifikatmal blant rundt 50 varianter.",
+        "Each week, the quality team received about 50 lab reports by email. Copying results from the PDFs into Excel and SAP alone took over two hours a day. The team then had to pick the right certificate template from around 50 versions.",
       ),
     ],
   },
@@ -187,17 +187,28 @@ const seagems: CaseStudy = {
       ),
     },
     {
+      id: "it-mapping",
+      nav: copy("IT-kartleggingen", "IT inventory"),
+      title: copy("46 IT-systemer, én felles oversikt", "46 IT systems in one shared inventory"),
+      paragraphs: [
+        copy(
+          "Hvilke IT-systemer bruker vi, hva betaler vi for dem, og hvem følger opp avtalene? Hos Seagems satt ulike avdelinger og enkeltpersoner med hver sin del av svaret. Ledelsen manglet en samlet oversikt.",
+          "Which IT systems do we use, what do we pay for them and who manages the contracts? At Seagems, the answers were scattered across departments and individual employees. Management had no single view of the company’s IT systems.",
+        ),
+        copy(
+          "Da ledelsen så hvor mye tid AI-agentene frigjorde, ba de oss kartlegge IT-landskapet. På ti uker gikk vi gjennom alle 46 systemene sammen med Seagems. Nå kan de slå opp hvert system og se avtalen, prisen, hvem som har ansvaret og når fristen for oppsigelse går ut.",
+          "When management saw how much time the AI agents saved, they asked us to map the company’s IT systems. Over ten weeks, we reviewed all 46 systems with Seagems. The team can now look up any system and see its contract, cost, owner and cancellation deadline.",
+        ),
+      ],
+    },
+    {
       id: "extend",
-      nav: copy("IT-kostnadene", "IT costs"),
+      nav: copy("IT-besparelsene", "IT savings"),
       title: copy("15 dager før fristen stoppet Seagems en fornyelse til 246 000 kr", "Seagems stopped a NOK 246,000 renewal with 15 days to spare"),
       paragraphs: [
         copy(
-          "Da ledelsen så resultatene fra kvalitetsavdelingen, ba de Incrementi kartlegge IT-kostnadene. På ti uker gikk vi gjennom alle 46 systemene. For hvert system samlet vi pris, avtale, ansvarlig og oppsigelsesfrist på ett sted.",
-          "After seeing the results in the quality department, management asked Incrementi to review IT spending. Over ten weeks we mapped all 46 systems, recording each one’s cost, contract, owner and cancellation deadline.",
-        ),
-        copy(
-          "Én avtale hadde Seagems allerede bestemt seg for å avslutte. Men uten skriftlig oppsigelse innen 2. desember ville den løpt et år til. Seagems sendte oppsigelsen 17. november.",
-          "Seagems had already decided to end one contract. Without written notice by 2 December, it would have renewed for another year. Seagems sent notice on 17 November.",
+          "Gjennomgangen av avtalene avdekket en frist som nærmet seg. Seagems hadde allerede bestemt seg for å avslutte én avtale, men uten skriftlig oppsigelse innen 2. desember ville den løpt et år til. Seagems sendte oppsigelsen 17. november.",
+          "The review revealed a looming deadline. Seagems had already decided to end one contract, but without written notice by 2 December it would have renewed for another year. Seagems sent notice on 17 November.",
         ),
       ],
       savings: [
@@ -206,16 +217,16 @@ const seagems: CaseStudy = {
         { amount: 30000, pending: true, label: copy("Lisenser, backup, bredbånd og fakturafeil", "Licences, backup, broadband and billing errors"), status: copy("Under arbeid", "In progress") },
       ],
       takeaway: copy(
-        "Seagems har sagt opp avtaler for 264 600 kr i året. Med tiltakene som fortsatt pågår, er det samlede potensialet rundt 295 000 kr i året. Hvert system har nå en ansvarlig som følger opp neste frist.",
-        "Seagems cancelled contracts worth NOK 264,600 a year. Including work still in progress, potential savings total about NOK 295,000 a year. Each system now has an owner responsible for the next deadline.",
+        "Seagems har sagt opp avtaler for 264 600 kr i året. Med tiltakene som fortsatt pågår, er det samlede potensialet rundt 295 000 kr i året.",
+        "Seagems cancelled contracts worth NOK 264,600 a year. Including work still in progress, potential savings total about NOK 295,000 a year.",
       ),
     },
   ],
   close: {
-    title: copy("Hvor mister dere to timer om dagen?", "Where do you lose two hours a day?"),
+    title: copy("Klar for å forenkle prosesser i bedriften din?", "Ready to simplify your business processes?"),
     lead: copy(
-      "Ta med én oppgave dere gjør for hånd. På 30 minutter ser vi sammen på hva dere kan automatisere, hva fagfolkene bør beholde kontrollen over og hvordan dere kan måle gevinsten.",
-      "Bring one task your team still does by hand. In 30 minutes, we’ll look at what you could automate, what your team should keep control of and how to measure the difference.",
+      "Sammen ser vi på verdikjeden og IT-landskapet i bedriften din. Deretter kommer vi med en skreddersydd plan for digitalisering og effektivisering.",
+      "Together, we’ll review your value chain and IT systems. We’ll then put together a tailored plan to digitise and streamline your processes.",
     ),
   },
   meta: {
