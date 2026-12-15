@@ -42,8 +42,8 @@ export type CaseStudy = {
 
 const copy = (no: string, en: string): Copy => ({ no, en });
 const title = copy(
-  "Slik frigjorde Seagems 466,7 timer med to AI-agenter",
-  "How Seagems saved 466.7 hours with two AI agents",
+  "Slik frigjorde Seagems 466 timer med AI og fikk kontroll på IT-kostnadene",
+  "How Seagems saved 466 hours with AI and took control of IT costs",
 );
 const tasks = copy("2 041", "2,041");
 const hours = copy("466,7", "466.7");
@@ -67,7 +67,7 @@ const seagems: CaseStudy = {
     credit: copy("Foto: Seagems", "Photo: Seagems"),
   },
   title,
-  highlight: copy("466,7 timer", "466.7 hours"),
+  highlight: copy("466 timer", "466 hours"),
   dek: copy(
     "AI-agentene registrerer prøvesvar og fyller ut sertifikater. Neste steg for Seagems var å få oversikt over 46 IT-systemer.",
     "AI agents now record lab results and fill out certificates. Next, Seagems took stock of all 46 IT systems.",
