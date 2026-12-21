@@ -5,9 +5,11 @@ import { useEffect, type ReactNode } from "react";
 import CookieSettingsButton from "@/components/analytics/CookieSettingsButton";
 import SiteNav from "@/components/sections/SiteNav";
 import { home, homeNav } from "@/lib/content/home";
+import { pageNav } from "@/lib/nav";
 import { useLocale } from "@/lib/i18n/locale";
 import { ui } from "@/lib/i18n/ui";
 import { t } from "@/lib/i18n/types";
+import "@/app/cases.css";
 
 export default function CaseChrome({
   children,
@@ -47,7 +49,9 @@ export default function CaseChrome({
             {t(home.footer.address, locale)}
           </p>
           <nav aria-label="Footer">
-            <Link href={href("/cases")}>{t(homeNav.cases, locale)}</Link>
+            {pageNav(locale).map(({ href: path, key }) => (
+              <Link key={path} href={href(path)}>{t(homeNav[key], locale)}</Link>
+            ))}
             <Link href={href("/personvern")}>{t(ui.privacy, locale)}</Link>
             <CookieSettingsButton />
           </nav>

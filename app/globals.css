@@ -1610,6 +1610,8 @@ body[data-phase="answering"] .glow {
   position: fixed;
   inset: 0;
   top: 72px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: 40;
   background: rgba(232, 227, 222, 0.97);
   padding: 28px 24px;
@@ -2750,6 +2752,11 @@ body[data-mode="marketing"] {
 .mkt-topbar-scrolled {
   background: var(--surface);
   border-bottom-color: var(--line);
+}
+
+/* Gi plass til Ressurser før menyen bytter til mobilvisning. */
+.mkt-topbar .desktop-nav {
+  gap: clamp(16px, 2vw - 8px, 28px);
 }
 
 /* Menyen ligger over hero-fotoet. Der er sløret lyst, så navigasjonen

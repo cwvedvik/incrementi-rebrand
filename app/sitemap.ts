@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { casePath, publishedCases } from "@/lib/content/caseStudies";
 import { PEOPLE, personPath } from "@/lib/people";
 import { PRIVACY_PATHS, privacy } from "@/lib/content/privacy";
+import { resources } from "@/lib/content/resources";
 
 const BASE = "https://incrementi.no";
 
@@ -14,7 +15,12 @@ const ROUTES = [
 ];
 
 /** Campaign pages that exist in Norwegian only. */
-const NO_ONLY_ROUTES = ["/ai-kontroll", "/radgivning"];
+const NO_ONLY_ROUTES = [
+  "/ai-kontroll",
+  "/radgivning",
+  "/ressurser",
+  ...resources.map(({ path }) => path),
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const noOnly: MetadataRoute.Sitemap = NO_ONLY_ROUTES.map((route) => ({

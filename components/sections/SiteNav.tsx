@@ -7,7 +7,7 @@ import { useLocale } from "@/lib/i18n/locale";
 import { parsePathname } from "@/lib/i18n/config";
 import { ui } from "@/lib/i18n/ui";
 import { t } from "@/lib/i18n/types";
-import { ANCHOR_SUBMENUS, HOME_ANCHORS, PAGE_NAV, homeNav } from "@/lib/nav";
+import { ANCHOR_SUBMENUS, HOME_ANCHORS, PAGE_NAV, homeNav, pageNav } from "@/lib/nav";
 
 export { PAGE_NAV, HOME_ANCHORS };
 
@@ -69,7 +69,9 @@ export default function SiteNav({
     </>
   );
 
-  const langToggle = (
+  const pages = pageNav(locale);
+  const activePage = pages.find((item) => path === item.href || path.startsWith(`${item.href}/`));
+  const langToggle = !activePage?.norwegianOnly && (
     <div className="lang-toggle" role="group" aria-label="Language">
       <button
         type="button"
@@ -127,6 +129,18 @@ export default function SiteNav({
     );
   }
 
+  const secondaryLinks = pages.map((item) => (
+    <Link
+      key={item.href}
+      href={href(item.href)}
+      className={item === activePage ? "active" : ""}
+      aria-current={path === item.href ? "page" : undefined}
+      onClick={() => setOpen(false)}
+    >
+      {t(homeNav[item.key], locale)}
+    </Link>
+  ));
+
   const marketingLinks = (
     <>
       {HOME_ANCHORS.map((item) => {
@@ -170,20 +184,7 @@ export default function SiteNav({
           </div>
         );
       })}
-      {PAGE_NAV.map((item) => {
-        const active =
-          path === item.href || path.startsWith(`${item.href}/`);
-        return (
-          <Link
-            key={item.href}
-            href={href(item.href)}
-            className={active ? "active" : ""}
-            onClick={() => setOpen(false)}
-          >
-            {t(homeNav[item.key], locale)}
-          </Link>
-        );
-      })}
+      {secondaryLinks}
       {startLink("start")}
     </>
   );
@@ -193,20 +194,7 @@ export default function SiteNav({
       <Link href={href("/")} onClick={() => setOpen(false)}>
         {locale === "no" ? "Hjem" : "Home"}
       </Link>
-      {PAGE_NAV.map((item) => {
-        const active =
-          path === item.href || path.startsWith(`${item.href}/`);
-        return (
-          <Link
-            key={item.href}
-            href={href(item.href)}
-            className={active ? "active" : ""}
-            onClick={() => setOpen(false)}
-          >
-            {t(homeNav[item.key], locale)}
-          </Link>
-        );
-      })}
+      {secondaryLinks}
       {startLink("start")}
     </>
   );

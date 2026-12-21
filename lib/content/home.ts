@@ -13,6 +13,7 @@ export const homeNav = {
   platform: { no: "Plattformen", en: "The Platform" },
   results: { no: "Resultater", en: "Results" },
   cases: { no: "Kundehistorier", en: "Case studies" },
+  resources: { no: "Ressurser", en: "Resources" },
 } as const;
 
 /**

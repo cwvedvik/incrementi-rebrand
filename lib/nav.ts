@@ -1,4 +1,5 @@
 import { homeNav, servicePages } from "@/lib/content/home";
+import type { Locale } from "@/lib/i18n/config";
 
 /** Homepage section anchors (primary IA). */
 export const HOME_ANCHORS = [
@@ -12,12 +13,18 @@ export const HOME_ANCHORS = [
 type PageNavItem = {
   href: string;
   key: keyof typeof homeNav;
+  norwegianOnly?: boolean;
 };
 
 /** Secondary page links. Platform and the old results pages stay hidden. */
 export const PAGE_NAV: readonly PageNavItem[] = [
   { href: "/cases", key: "cases" },
+  { href: "/ressurser", key: "resources", norwegianOnly: true },
 ];
+
+export function pageNav(locale: Locale) {
+  return PAGE_NAV.filter((item) => !item.norwegianOnly || locale === "no");
+}
 
 /** Undermenyen under hvert ankerpunkt i hovedmenyen. */
 export const ANCHOR_SUBMENUS: Partial<

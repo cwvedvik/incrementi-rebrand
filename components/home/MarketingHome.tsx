@@ -14,6 +14,7 @@ import { CLIENTS } from "@/lib/clients";
 import CaseFeature from "@/components/cases/CaseFeature";
 import { publishedCases } from "@/lib/content/caseStudies";
 import { home, homeNav, servicePages } from "@/lib/content/home";
+import { pageNav } from "@/lib/nav";
 import { PEOPLE, personPath } from "@/lib/people";
 import PersonLinkedIn from "@/components/sections/PersonLinkedIn";
 import { CertSeals, NinetyNineXBadge } from "@/components/trust/TrustBadges";
@@ -493,7 +494,9 @@ export default function MarketingHome() {
                   {t(page.label, locale)}
                 </Link>
               ))}
-              <Link href={href("/cases")}>{t(homeNav.cases, locale)}</Link>
+              {pageNav(locale).map(({ href: path, key }) => (
+                <Link key={path} href={href(path)}>{t(homeNav[key], locale)}</Link>
+              ))}
               <Link href={href("/personvern")}>{t(ui.privacy, locale)}</Link>
               <CookieSettingsButton />
             </nav>
