@@ -8,7 +8,7 @@ import { ui } from "@/lib/i18n/ui";
 import { t } from "@/lib/i18n/types";
 
 const PORTAL_ID = "26258430";
-const FORM_ID = "99ae255d-2016-45ce-ae96-898987bdb82a";
+const CONTACT_FORM_ID = "99ae255d-2016-45ce-ae96-898987bdb82a";
 const REGION = "eu1";
 const SCRIPT_SRC = `https://js-${REGION}.hsforms.net/forms/embed/${PORTAL_ID}.js`;
 
@@ -26,11 +26,15 @@ declare global {
  */
 export default function HubSpotForm({
   className,
+  formId = CONTACT_FORM_ID,
   formLocation = "page",
+  privacyNote,
 }: {
   className?: string;
+  formId?: string;
   /** Distinguishes a successful lead from a click, and one page from another. */
   formLocation?: string;
+  privacyNote?: string;
 }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const { locale, href } = useLocale();
@@ -51,9 +55,9 @@ export default function HubSpotForm({
     frame.replaceChildren();
 
     const onSuccess = (event: Event) => {
-      const formId = (event as CustomEvent<{ formId?: string }>).detail
+      const submittedFormId = (event as CustomEvent<{ formId?: string }>).detail
         ?.formId;
-      if (formId && formId !== FORM_ID) return;
+      if (submittedFormId && submittedFormId !== formId) return;
       pushEvent("generate_lead", {
         form_location: locationRef.current,
         locale: localeRef.current,
@@ -69,7 +73,7 @@ export default function HubSpotForm({
     const script = document.createElement("script");
     script.src = `${SCRIPT_SRC}?t=${Date.now()}`;
     script.defer = true;
-    script.dataset.hsEmbed = FORM_ID;
+    script.dataset.hsEmbed = formId;
     document.body.appendChild(script);
 
     return () => {
@@ -80,7 +84,7 @@ export default function HubSpotForm({
       script.remove();
       frame.replaceChildren();
     };
-  }, []);
+  }, [formId]);
 
   return (
     <>
@@ -88,11 +92,11 @@ export default function HubSpotForm({
         ref={frameRef}
         className={`hs-form-frame${className ? ` ${className}` : ""}`}
         data-region={REGION}
-        data-form-id={FORM_ID}
+        data-form-id={formId}
         data-portal-id={PORTAL_ID}
       />
       <p className="form-privacy-note">
-        {t(ui.formPrivacyNote, locale)}{" "}
+        {privacyNote ?? t(ui.formPrivacyNote, locale)}{" "}
         <Link href={href("/personvern")}>{t(ui.formPrivacyLink, locale)}</Link>.
       </p>
     </>

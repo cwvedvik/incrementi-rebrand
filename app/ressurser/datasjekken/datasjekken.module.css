@@ -120,61 +120,31 @@
   letter-spacing: -.035em;
 }
 
-.preview {
-  scroll-margin-top: clamp(88px, 20vh, 180px);
+.form {
+  scroll-margin-top: 88px;
   grid-row: 1 / 3;
   grid-column: 2;
   border-radius: var(--r-card);
   background: var(--paper);
-  padding: clamp(24px, 3vw, 44px);
+  padding: clamp(16px, 2.5vw, 36px);
   box-shadow: var(--shadow-soft);
   font-size: var(--t-small);
   color: var(--ink-muted);
   line-height: 1.5;
 }
 
-.preview:focus-visible {
+.form:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
-.preview h2 {
+.form h2 {
   font-size: var(--t-h4);
   margin-bottom: 12px;
 }
 
-.preview label {
-  display: block;
-  margin: 24px 0 6px;
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.preview input,
-.preview button {
-  width: 100%;
-  min-height: 50px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  background: var(--surface-raised);
-  cursor: not-allowed;
-}
-
-.preview button {
-  margin-block: 16px;
-  background: var(--ink-muted);
-  color: var(--paper);
-  font: inherit;
-  font-weight: 600;
-  border-radius: var(--r-pill);
-}
-
-.preview a {
-  display: block;
-  text-align: center;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  font-size: 14px;
+.form :global(.hs-form-frame) {
+  min-height: 320px;
 }
 
 .columns .trust {
@@ -210,7 +180,7 @@
   }
 
   .art,
-  .preview {
+  .form {
     grid-area: auto;
   }
 

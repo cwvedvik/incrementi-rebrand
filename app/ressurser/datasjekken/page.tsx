@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
   LandingFooter,
   LandingLogos,
   LandingTop,
 } from "@/components/landing/LandingParts";
+import HubSpotForm from "@/components/sections/HubSpotForm";
 import { TrustBar } from "@/components/trust/TrustBadges";
 import { datasjekken } from "@/lib/content/resources";
 import { getRequestLocale } from "@/lib/i18n/server";
@@ -34,20 +34,6 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary", title, description, images: [datasjekken.cover] },
 };
-
-// Erstatt med kampanjens eget HubSpot-skjema når det er klart.
-function DownloadPreview() {
-  return (
-    <section className={styles.preview} id="kontakt" tabIndex={-1} aria-labelledby="download-title">
-      <h2 id="download-title">Last ned Datasjekken</h2>
-      <p id="availability">Sjekklisten er snart klar for nedlasting. Skjemaet er ikke aktivt ennå.</p>
-      <label htmlFor="work-email">E-post på jobb</label>
-      <input id="work-email" type="email" disabled aria-describedby="availability" />
-      <button type="button" disabled>{datasjekken.cta}</button>
-      <Link href="/personvern">Slik behandler vi personopplysninger</Link>
-    </section>
-  );
-}
 
 export default async function DatasjekkenPage() {
   if ((await getRequestLocale()) === "en") redirect(datasjekken.path);
@@ -105,7 +91,14 @@ export default async function DatasjekkenPage() {
                 Begynn med området der dere får færrest poeng.
               </p>
             </div>
-            <DownloadPreview />
+            <section className={styles.form} id="kontakt" tabIndex={-1} aria-labelledby="download-title">
+              <h2 id="download-title">Last ned Datasjekken</h2>
+              <HubSpotForm
+                formId="ed4cc40a-bda8-4f07-98bc-bf870e48528f"
+                formLocation="datasjekken"
+                privacyNote="Les om hvordan vi behandler opplysningene dine i"
+              />
+            </section>
             <TrustBar className={styles.trust} />
           </div>
         </section>
