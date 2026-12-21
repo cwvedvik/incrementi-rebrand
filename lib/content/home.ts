@@ -8,7 +8,6 @@ export const homeNav = {
   why: {"no":"Hvorfor oss","en":"Why us"},
   references: {"no":"Referanser","en":"References"},
   about: {"no":"Om oss","en":"About us"},
-  faq: {"no":"FAQ","en":"FAQ"},
   talk: {"no":"Snakk med oss","en":"Talk to us"},
   platform: { no: "Plattformen", en: "The Platform" },
   results: { no: "Resultater", en: "Results" },

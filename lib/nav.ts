@@ -7,7 +7,6 @@ export const HOME_ANCHORS = [
   { href: "/#hva-vi-leverer", key: "deliver" as const, id: "hva-vi-leverer" },
   { href: "/#hvorfor-oss", key: "why" as const, id: "hvorfor-oss" },
   { href: "/#om-oss", key: "about" as const, id: "om-oss" },
-  { href: "/#faq", key: "faq" as const, id: "faq" },
 ] as const;
 
 type PageNavItem = {
