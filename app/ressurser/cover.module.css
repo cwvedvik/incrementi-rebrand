@@ -19,7 +19,7 @@
 .book {
   position: relative;
   width: min(62%, 364px);
-  transform: perspective(1200px) rotateX(9deg) rotateY(-14deg) rotateZ(7deg);
+  transform: translateY(-4%) perspective(1200px) rotateX(9deg) rotateY(-14deg) rotateZ(7deg);
   box-shadow:
     2px 3px 0 #fff,
     3px 4px 0 #bdbbb5,

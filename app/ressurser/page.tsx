@@ -24,7 +24,7 @@ export default async function ResourcesPage() {
 
   return (
     <CaseChrome>
-      <div className="case-wrap case-index">
+      <div className={`case-wrap case-index ${styles.library}`}>
         <header className={styles.intro}>
           <h1>Ressurser</h1>
           <p className="case-dek">{description}</p>

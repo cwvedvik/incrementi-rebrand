@@ -1,3 +1,7 @@
+.library {
+  padding-bottom: 0;
+}
+
 .intro {
   display: flex;
   align-items: center;
@@ -6,8 +10,8 @@
   margin-bottom: clamp(28px, 3.5vw, 56px);
 }
 
-.intro h1,
-.intro p {
+.library .intro h1,
+.library .intro p {
   margin: 0;
 }
 
@@ -23,6 +27,11 @@
   content: "";
   position: absolute;
   inset: 0;
+}
+
+/* Behold hele raden som treffområde også mens knappen trykkes ned. */
+.feature a:active {
+  transform: none;
 }
 
 .feature:hover a {

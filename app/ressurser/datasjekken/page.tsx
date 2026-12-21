@@ -34,14 +34,14 @@ export const metadata: Metadata = {
 // Erstatt med kampanjens eget HubSpot-skjema når det er klart.
 function DownloadPreview() {
   return (
-    <div className={styles.preview}>
-      <h2>Last ned Datasjekken</h2>
+    <section className={styles.preview} id="kontakt" tabIndex={-1} aria-labelledby="download-title">
+      <h2 id="download-title">Last ned Datasjekken</h2>
       <p id="availability">Sjekklisten er snart klar for nedlasting. Skjemaet er ikke aktivt ennå.</p>
       <label htmlFor="work-email">E-post på jobb</label>
       <input id="work-email" type="email" disabled aria-describedby="availability" />
       <button type="button" disabled>{datasjekken.cta}</button>
       <Link href="/personvern">Slik behandler vi personopplysninger</Link>
-    </div>
+    </section>
   );
 }
 
@@ -57,9 +57,9 @@ export default async function DatasjekkenPage() {
             <p className="lp-eyebrow">Datasjekken · Gratis sjekkliste</p>
             <h1>Digitaliseringsstrategien <span>hviler på dataene.</span></h1>
             <p>
-              Før dere investerer i nye systemer eller KI, bør dere vite om
-              dataene er til å stole på, om de er sikre og om de som trenger
-              dem, får tak i dem.
+              Er dataene deres pålitelige, sikre og tilgjengelige? Med
+              Datasjekken får ledergruppen på 30 minutter en poengsum fra
+              0 til 50 og konkrete råd før neste investering i IT eller KI.
             </p>
           </div>
           <div className={styles.art}>
@@ -84,7 +84,7 @@ export default async function DatasjekkenPage() {
           </div>
         </section>
 
-        <section className={styles.download} id="kontakt" tabIndex={-1}>
+        <section className={styles.download}>
           <div className={styles.columns}>
             <div className={styles.letter}>
               <h2>Sett av 30 minutter i neste ledermøte.</h2>
