@@ -78,7 +78,7 @@ export default async function DatasjekkenPage() {
         <section className={styles.download}>
           <div className={styles.columns}>
             <div className={styles.letter}>
-              <h2>Sett av 30 minutter i neste ledermøte.</h2>
+              <h2>Hvor digitaliseringsklare er dere?</h2>
               <p>
                 Velg et prosjekt dere har på planen. Hvilke data er dere
                 avhengige av for å lykkes? Er alle i rommet enige om hvem
