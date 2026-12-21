@@ -59,9 +59,9 @@ export default async function DatasjekkenPage() {
         <section className={styles.hero}>
           <div className={styles.intro}>
             <p className="lp-eyebrow">Datasjekken · Gratis sjekkliste</p>
-            <h1>Digitaliseringsstrategien <span>hviler på dataene.</span></h1>
+            <h1>Er dataene deres <span>pålitelige, sikre og tilgjengelige?</span></h1>
             <p>
-              Er dataene deres pålitelige, sikre og tilgjengelige? Med
+              <strong>Digitaliseringsstrategien hviler på dataene.</strong> Med
               Datasjekken får ledergruppen på 30 minutter en poengsum fra
               0 til 50 og konkrete råd før neste investering i IT eller KI.
             </p>
