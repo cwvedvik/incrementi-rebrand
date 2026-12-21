@@ -9,14 +9,18 @@ import {
 import { TrustBar } from "@/components/trust/TrustBadges";
 import { datasjekken } from "@/lib/content/resources";
 import { getRequestLocale } from "@/lib/i18n/server";
+import { getPerson, personPath } from "@/lib/people";
+import ResourceAuthor from "../ResourceAuthor";
 import ResourceCover from "../ResourceCover";
 import styles from "./datasjekken.module.css";
 
 const title = "Datasjekken: Hvor digitaliseringsklare er dere? | Incrementi";
+const author = getPerson(datasjekken.authorSlug);
 const description = "Gratis sjekkliste for ledergruppen. 25 spørsmål gir dere en poengsum fra 0 til 50 og viser hva dere bør prioritere før neste IT-investering.";
 
 export const metadata: Metadata = {
   title,
+  authors: author ? [{ name: author.name, url: personPath(author.slug) }] : undefined,
   description,
   alternates: { canonical: datasjekken.path },
   openGraph: {
@@ -64,6 +68,7 @@ export default async function DatasjekkenPage() {
           </div>
           <div className={styles.art}>
             <ResourceCover src={datasjekken.cover} alt={datasjekken.coverAlt} priority />
+            <ResourceAuthor slug={datasjekken.authorSlug} experience={datasjekken.authorExperience} />
           </div>
           <div className={styles.offer}>
             <ul>

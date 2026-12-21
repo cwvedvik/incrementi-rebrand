@@ -5,6 +5,7 @@ import CaseChrome from "@/components/cases/CaseChrome";
 import { IconArrowUpRight } from "@/components/icons";
 import { resources } from "@/lib/content/resources";
 import { getRequestLocale } from "@/lib/i18n/server";
+import ResourceAuthor from "./ResourceAuthor";
 import ResourceCover from "./ResourceCover";
 import styles from "./library.module.css";
 
@@ -35,6 +36,7 @@ export default async function ResourcesPage() {
             <div>
               <p className="case-kicker">{resource.format}</p>
               <h2>{resource.title}</h2>
+              <ResourceAuthor slug={resource.authorSlug} />
               <p className="case-dek">{resource.description}</p>
               <ul className={styles.facts}>
                 {resource.facts.map((fact) => <li key={fact}>{fact}</li>)}

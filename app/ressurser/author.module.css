@@ -1,0 +1,21 @@
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.byline img {
+  flex: none;
+  border-radius: 50%;
+}
+
+.byline span {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-muted);
+  font-size: 14px;
+  text-wrap: pretty;
+}

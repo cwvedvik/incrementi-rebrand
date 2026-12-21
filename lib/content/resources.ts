@@ -1,5 +1,7 @@
 export const datasjekken = {
   title: "Datasjekken",
+  authorSlug: "kristov-rishi-xavier",
+  authorExperience: "Over 15 års erfaring fra offshore, industri og maritim næring.",
   path: "/ressurser/datasjekken",
   format: "Gratis sjekkliste · PDF",
   cover: "/media/resources/datasjekken.png",
